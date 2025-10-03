@@ -36,7 +36,7 @@ public class FeedbackController {
     @GetMapping("/test")
     @Operation(summary = "Test method")
     public String testMethod() {
-        return "Hello Monika!";
+        return "Feedback Entity works!";
     }
 
     @GetMapping("/feedbacks")

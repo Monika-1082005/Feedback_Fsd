@@ -7,7 +7,7 @@
       <!-- Category Dropdown -->
       <label for="category">Select Category</label>
       <select id="category" formControlName="category">
-        <option value="" disabled selected>Select a category</option>
+        <option value="" disabled>Select a category</option>
         <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
       </select>
       <div *ngIf="feedbackForm.get('category')?.invalid && feedbackForm.get('category')?.touched">
@@ -37,6 +37,10 @@
 
       <!-- Submit Button -->
       <button type="submit" [disabled]="feedbackForm.invalid">Submit</button>
+      <!-- Success Message -->
+      <div class="success-message" *ngIf="successMessage">
+        {{ successMessage }}
+      </div>
     </form>
   </div>
 </div>

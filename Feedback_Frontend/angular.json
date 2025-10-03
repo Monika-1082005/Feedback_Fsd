@@ -3,7 +3,7 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "Feedbaack": {
+    "Feedback": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
@@ -23,7 +23,7 @@
         "build": {
           "builder": "@angular-devkit/build-angular:application",
           "options": {
-            "outputPath": "dist/feedbaack",
+            "outputPath": "dist/feedback",
             "index": "src/index.html",
             "browser": "src/main.ts",
             "polyfills": [
@@ -37,6 +37,7 @@
               }
             ],
             "styles": [
+              "@angular/material/prebuilt-themes/azure-blue.css",
               "node_modules/font-awesome/css/font-awesome.min.css",
               "src/styles.css"
             ],
@@ -70,10 +71,10 @@
           "builder": "@angular-devkit/build-angular:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "Feedbaack:build:production"
+              "buildTarget": "Feedback:build:production"
             },
             "development": {
-              "buildTarget": "Feedbaack:build:development"
+              "buildTarget": "Feedback:build:development"
             }
           },
           "defaultConfiguration": "development",
@@ -97,6 +98,7 @@
               }
             ],
             "styles": [
+              "@angular/material/prebuilt-themes/azure-blue.css",
               "src/styles.css"
             ],
             "scripts": []

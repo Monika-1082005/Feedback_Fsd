@@ -7,7 +7,9 @@ export const tokenInterceptor: HttpInterceptorFn = (req, next) => {
   //token is available at localstorage
   //token is of string type
   //if we have token then it will get it through getItem() function otherwise it will pass empty string ''
- 
+  // Open browser console or add in some startup code
+  localStorage.setItem('token', 'test-token-12345');
+
   let token: string = localStorage.getItem('token') || '';
   //you can also type above line as follow
   // let token: string = localStorage.getItem('token')!;

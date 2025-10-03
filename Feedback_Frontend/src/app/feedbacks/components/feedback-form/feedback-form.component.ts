@@ -1,16 +1,23 @@
 import { Component } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
+import { environment } from '../../../environments/environment';
 
 @Component({
   selector: 'app-feedback-form',
   standalone: false,
   templateUrl: './feedback-form.component.html',
-  styleUrls: ['./feedback-form.component.css'],  // Corrected to styleUrls
+  styleUrls: ['./feedback-form.component.css'],
 })
 export class FeedbackFormComponent {
+  successMessage: string = '';
   feedbackForm: FormGroup;
-  categories = ['Health & Safety', 'Food & Beverages', 'Event Organization', 'Facilities'];
+  categories = [
+    'Health & Safety',
+    'Food & Beverages',
+    'Event Organization',
+    'Facilities',
+  ];
 
   constructor(private fb: FormBuilder, private http: HttpClient) {
     this.feedbackForm = this.fb.group({
@@ -31,26 +38,35 @@ export class FeedbackFormComponent {
   submitFeedback() {
     // Log the form data before submitting
     console.log('Form data:', this.feedbackForm.value);
-  
+
     const formData = {
       category: this.feedbackForm.value.category,
       feedbackDescription: this.feedbackForm.value.message,
       rating: this.rating,
     };
-  
+
     // Check if the category value is correctly set
-    console.log('Category:', this.feedbackForm.value.category);  // Should log the selected category
-  
-    this.http.post('http://localhost:8080/submit', formData).subscribe({
+    console.log('Category:', this.feedbackForm.value.category);
+
+    this.http.post(`${environment.apiUrl}/submit`, formData).subscribe({
       next: (response) => {
-        console.log("Feedback submitted successfully", response);
-        this.feedbackForm.reset(); // Reset after success
+        console.log('Feedback submitted successfully', response);
+
+        this.feedbackForm.reset({
+          category: '',
+          message: '',
+          rating: 0,
+        });
+
+        this.successMessage = 'Feedback submitted successfully!';
+
+        setTimeout(() => {
+          this.successMessage = '';
+        }, 3000);
       },
       error: (error) => {
-        console.error("Error submitting feedback:", error);
+        console.error('Error submitting feedback:', error);
       },
     });
   }
-  
-  
 }
